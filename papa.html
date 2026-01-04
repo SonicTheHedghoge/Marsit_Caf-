@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARSIT – Café • Restaurant • Pâtisserie à Djerba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8860b;
+            --platinum: #e5e4e2;
+            --black: #0a0a0a;
+            --dark: #121212;
+            --light: #ffffff;
+            --text: #f0f0f0;
+            --accent: #c19a6b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(212, 175, 55, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(193, 154, 107, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .script {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            position: relative;
+            letter-spacing: 2px;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--platinum));
+            border-radius: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            letter-spacing: 1px;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--gold), var(--platinum));
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .contact-btn {
+            background: linear-gradient(45deg, var(--gold), var(--platinum));
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, transparent 0%, rgba(10, 10, 10, 0.9) 70%),
+                linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent 50%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(to right, var(--gold), var(--platinum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 30px rgba(193, 154, 107, 0.6);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--platinum);
+            text-shadow: 0 0 10px rgba(229, 228, 226, 0.3);
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold), var(--platinum));
+            color: var(--dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--platinum);
+            border: 2px solid var(--platinum);
+            box-shadow: 0 0 10px rgba(229, 228, 226, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 4rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+            background: linear-gradient(to right, var(--gold), var(--platinum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--platinum));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+            position: relative;
+        }
+        
+        .about-text::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            border-top: 2px solid var(--gold);
+            border-left: 2px solid var(--gold);
+            z-index: -1;
+        }
+        
+        .about-text h3 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #d0d0d0;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), rgba(193, 154, 107, 0.1));
+            z-index: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+            position: relative;
+            z-index: 0;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Menu */
+        .menu {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            position: relative;
+        }
+        
+        .menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(193, 154, 107, 0.05) 0%, transparent 20%);
+            z-index: 0;
+        }
+        
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-btn {
+            background: transparent;
+            color: var(--platinum);
+            border: 2px solid var(--gold);
+            padding: 14px 30px;
+            margin: 0 12px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .category-btn:hover::before {
+            left: 100%;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(45deg, var(--gold), var(--platinum));
+            color: var(--dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .menu-card {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05), rgba(193, 154, 107, 0.05));
+            z-index: 0;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .menu-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .menu-card:hover .menu-image img {
+            transform: scale(1.1);
+        }
+        
+        .menu-content {
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .menu-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .menu-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--platinum);
+            text-shadow: 0 0 10px rgba(229, 228, 226, 0.3);
+        }
+        
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.8), rgba(193, 154, 107, 0.8));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            font-size: 3.5rem;
+            color: var(--dark);
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .testimonial-card {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05), rgba(193, 154, 107, 0.05));
+            z-index: 0;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+        
+        .testimonial-text::before {
+            content: """;
+            font-size: 5rem;
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            color: var(--gold);
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .author-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+            border: 2px solid var(--gold);
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--gold);
+        }
+        
+        .author-info p {
+            color: var(--platinum);
+            font-size: 1rem;
+        }
+        
+        /* Contact */
+        .contact-container {
+            display: flex;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .contact-details {
+            margin-bottom: 50px;
+        }
+        
+        .contact-item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-right: 25px;
+            min-width: 40px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .contact-text h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--platinum);
+        }
+        
+        .contact-text p {
+            font-size: 1.1rem;
+            color: #d0d0d0;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background: rgba(30, 30, 40, 0.7);
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05), rgba(193, 154, 107, 0.05));
+            z-index: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--platinum);
+            font-size: 1.1rem;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: rgba(10, 10, 10, 0.5);
+            color: var(--text);
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .form-group textarea {
+            height: 180px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #050505, #121220);
+            color: var(--light);
+            padding: 80px 0 40px;
+            position: relative;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--platinum));
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            margin-bottom: 25px;
+            line-height: 1.9;
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 1.3rem;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(45deg, var(--gold), var(--platinum));
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+        
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 8px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            color: #888;
+        }
+        
+        .creator {
+            color: var(--gold);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Responsive */
+        @media(max-width:992px) {
+            .hero h1 {font-size: 4.5rem;}
+            .about-content {flex-direction: column;}
+            .contact-container {flex-direction: column;}
+        }
+        
+        @media(max-width:768px) {
+            header {padding: 15px 0;}
+            nav ul {display: none;}
+            .hero h1 {font-size: 3.2rem;}
+            .hero p {font-size: 1.4rem;}
+            .hero-btns {flex-direction: column; gap: 20px;}
+            .section {padding: 80px 0;}
+            .section-title h2 {font-size: 3rem;}
+            .hamburger {display: flex;}
+            .about-text h3 {font-size: 2.5rem;}
+            .contact-info h3 {font-size: 2.2rem;}
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% {transform: translateY(0);}
+            50% {transform: translateY(-20px);}
+            100% {transform: translateY(0);}
+        }
+        
+        .floating {animation: float 8s ease-in-out infinite;}
+        .floating-delay-1 {animation-delay: 1s;}
+        .floating-delay-2 {animation-delay: 2s;}
+        
+        .gold-accent {color: var(--gold);}
+        .platinum-accent {color: var(--platinum);}
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--gold), var(--platinum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            z-index: 10000;
+        }
+        
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .lightbox-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--gold);
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 3rem;
+            color: var(--gold);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .close-lightbox:hover {
+            transform: rotate(90deg);
+        }
+        
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.7;
+            animation: floatParticle 15s infinite linear;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">MARSIT</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#testimonials">Avis</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="contact-btn">Réserver</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="script floating">MARSIT</h1>
+            <p class="floating floating-delay-1">Café • Restaurant • Pâtisserie à Djerba</p>
+            <div class="hero-btns floating floating-delay-2">
+                <button class="btn btn-primary">Découvrir le Menu</button>
+                <button class="btn btn-secondary">Réserver Maintenant</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h3>Une Expérience Culinaire <span class="highlight">Exceptionnelle</span></h3>
+                <p>Plongez dans un univers de raffinement où tradition et modernité se rencontrent. MARSIT vous invite à découvrir une gastronomie d'exception au cœur de Djerba.</p>
+                <p>Notre établissement unique combine café, restaurant et pâtisserie dans une ambiance chaleureuse et élégante. Chaque plat est préparé avec passion à partir d'ingrédients frais et locaux.</p>
+                <p>Que vous souhaitiez déguster un délicieux petit-déjeuner, un brunch entre amis, un déjeuner familial ou un dîner romantique, MARSIT saura vous séduire par son authenticité et son raffinement.</p>
+                <button class="contact-btn">Réserver une Table</button>
+            </div>
+            <div class="about-image floating">
+                <img src="https://images.unsplash.com/photo-1529692236671-f1d8f1df0f76?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant intérieur" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section menu" id="menu">
+        <div class="container">
+            <div class="section-title"><h2>Notre <span class="highlight">Menu</span> Exclusif</h2></div>
+            <div class="menu-categories">
+                <button class="category-btn active">Tout</button>
+                <button class="category-btn">Entrées</button>
+                <button class="category-btn">Plats</button>
+                <button class="category-btn">Desserts</button>
+                <button class="category-btn">Boissons</button>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card floating">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Salade tunisienne" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Salade Tunisienne Royale</h3>
+                        <p>Tomates, concombres, oignons rouges, olives noires et poivrons frais, assaisonnés d'huile d'olive extra vierge.</p>
+                        <div class="price">18 TND</div>
+                    </div>
+                </div>
+                <div class="menu-card floating floating-delay-1">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1603079838387-1c0eac5c10ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Couscous royal" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Couscous Royal Prestige</h3>
+                        <p>Semoule fine mijotée avec sept légumes et viandes savoureuses, servi traditionnellement dans un grand plat en terre cuite.</p>
+                        <div class="price">42 TND</div>
+                    </div>
+                </div>
+                <div class="menu-card floating floating-delay-2">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1603036269099-458631d77f9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Baklava" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Baklava Impériale</h3>
+                        <p>Pâtisserie traditionnelle aux noix, pistaches et amandes, nappée d'un sirop parfumé à la fleur d'oranger.</p>
+                        <div class="price">16 TND</div>
+                    </div>
+                </div>
+                <div class="menu-card floating">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1562440499-64ec3fc8c123?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café tunisien" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Café MARSIT Signature</h3>
+                        <p>Notre mélange exclusif de grains torréfiés localement, préparé à la perfection avec épices et arômes riches.</p>
+                        <div class="price">9 TND</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-title"><h2>Notre <span class="highlight">Univers</span></h2></div>
+            <div class="gallery-grid">
+                <div class="gallery-item floating">
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plat savoureux" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item floating floating-delay-1">
+                    <img src="https://images.unsplash.com/photo-1556911073-52527ac4373d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pâtisserie délicate" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item floating floating-delay-2">
+                    <img src="https://images.unsplash.com/photo-1600891964333-5d5c3e73e86f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Intérieur du restaurant" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item floating">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Plat méditerranéen" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item floating floating-delay-1">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1089&q=80" alt="Dessert artisanal" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item floating floating-delay-2">
+                    <img src="https://images.unsplash.com/photo-1542372450-42a6094f8963?ixlib=rb-4.0.3&auto=format&fit=crop&w=1167&q=80" alt="Café raffiné" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title"><h2>Avis de nos <span class="highlight">Clients Prestigieux</span></h2></div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card floating">
+                    <p class="testimonial-text">Une expérience culinaire exceptionnelle ! Les plats sont authentiques et savoureux, et l'ambiance est chaleureuse. Le personnel est attentionné et souriant. Un véritable bijou à Djerba !</p>
+                    <div class="testimonial-author">
+                        <div class="author-image"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sophie Martin" loading="lazy"></div>
+                        <div class="author-info">
+                            <h4>Sophie Martin</h4>
+                            <p>Voyageuse Internationale</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card floating floating-delay-1">
+                    <p class="testimonial-text">J'ai adoré leur pâtisserie ! Les makrouds sont les meilleurs que j'ai goûtés. Le café est excellent aussi. Un endroit parfait pour une pause gourmande au bord de la mer.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Karim Benali" loading="lazy"></div>
+                        <div class="author-info">
+                            <h4>Karim Benali</h4>
+                            <p>Habitant de Djerba</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card floating floating-delay-2">
+                    <p class="testimonial-text">MARSIT est devenu notre restaurant préféré à Djerba. Le service est impeccable, les plats sont généreux et délicieux. Nous y allons régulièrement depuis notre découverte.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Amira Trabelsi" loading="lazy"></div>
+                        <div class="author-info">
+                            <h4>Amira Trabelsi</h4>
+                            <p>Guide Touristique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h3>Informations <span class="highlight">Exclusives</span></h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                        <div class="contact-text">
+                            <h4>Adresse Prestigieuse</h4>
+                            <p>Houmt Souk, Djerba, Tunisie</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <div class="contact-text">
+                            <h4>Liaison Privée</h4>
+                            <p>+216 210 074 44</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <div class="contact-text">
+                            <h4>Correspondance Élégante</h4>
+                            <p>Marsitdjerba@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock contact-icon"></i>
+                        <div class="contact-text">
+                            <h4>Heures d'Élégance</h4>
+                            <p>Ouvert tôt le matin jusqu'à tard le soir</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105700.1479117225!2d10.8130846!3d33.8770419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12584fc2d79f0b03%3A0x8a0d0d0e0e0e0e0e!2sMidoun%2C%20Tunisia!5e0!3m2!1sen!2s!4v1650000000000!5m2!1sen!2s" width="100%" height="300" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Réservation <span class="highlight">Exclusive</span></h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Nom Prestigieux</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse Élégante</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de l'Événement</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure Précise</label>
+                        <input type="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de Prestigieux Convives</label>
+                        <input type="number" name="guests" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Requêtes Spéciales</label>
+                        <textarea name="message"></textarea>
+                    </div>
+                    <button type="submit" class="contact-btn" style="width: 100%;">Réserver Maintenant</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>MARSIT</h3>
+                <p>Votre destination incontournable pour une expérience culinaire exceptionnelle à Djerba. Nous combinons tradition, qualité et hospitalité pour créer des souvenirs inoubliables.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Liens Prestigieux</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> À propos</a></li>
+                    <li><a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                    <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Galerie</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Avis Clients</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Élégant</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Houmt Souk, Djerba</p>
+                <p><i class="fas fa-phone"></i> +216 210 074 44</p>
+                <p><i class="fas fa-envelope"></i> Marsitdjerba@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Ouvert tôt le matin jusqu'à tard le soir</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MARSIT – Café • Restaurant • Pâtisserie à Djerba. Tous droits réservés.
+            <br>Créé avec ❤️ par <span class="creator">Adem Daghari</span>
+        </div>
+    </footer>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay">
+        <span class="close-lightbox">&times;</span>
+        <img src="" alt="Lightbox Image">
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('nav ul');
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('show');
+        });
+
+        // Menu filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const menuCards = document.querySelectorAll('.menu-card');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // In a real implementation, this would filter menu items
+            });
+        });
+
+        // Gallery Lightbox
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.querySelector('.lightbox-overlay');
+        const lightboxImg = lightbox.querySelector('img');
+        const closeLightbox = document.querySelector('.close-lightbox');
+
+        galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.classList.add('active');
+                lightboxImg.src = img.src;
+            });
+        });
+        
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // Contact form
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Merci pour votre réservation exclusive ! Notre équipe vous contactera bientôt pour confirmer votre expérience.');
+            contactForm.reset();
+        });
+        
+        // Initialize particles on load
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
